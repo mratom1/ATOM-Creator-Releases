@@ -19,8 +19,9 @@ def capture(name):
         with (P/(name+'.png')).open('wb') as f: sp.run(['adb','exec-out','screencap','-p'],stdout=f,check=True)
     except Exception as e: print('capture failed',e,flush=True)
 def find(text,exact=True):
-    for item in tree().iter('node'):
-        for field in ['text','content-desc']:
+    nodes=list(tree().iter('node'))
+    for field in ['text','content-desc']:
+        for item in nodes:
             val=item.get(field,'')
             if (val==text if exact else text.lower() in val.lower()) and val:
                 x=list(map(int,re.findall(r'\d+',item.get('bounds',''))))
@@ -53,7 +54,26 @@ def ensure_media():
         elif find('Open navigation drawer',False):tap('Open navigation drawer',False)
         elif find('Browse',True):tap('Browse')
         if find('Downloads',True): tap('Downloads')
-    tap('atom-qa-fixture.mp4',False,scroll=True)
+    capture('picker-before-selection')
+    if find('List view',False):tap('List view',False)
+    elif find('Switch to list view',False):tap('Switch to list view',False)
+    capture('picker-list')
+    tap('atom-qa-fixture.mp4',True,scroll=True)
+    time.sleep(2)
+    if not find('Movie recap',False):
+        capture('picker-post-selection')
+        if find('Open',True):tap('Open')
+        elif find('Select',True):tap('Select')
+        else:
+            shell('input','keyevent','4');time.sleep(1)
+            # Preview thumbnail is distinct from the filename. Select the file itself using a long press, then Open.
+            pos=find('atom-qa-fixture.mp4',True)
+            if pos:
+                shell('input','swipe',str(pos[0]),str(pos[1]),str(pos[0]),str(pos[1]),'800');time.sleep(1)
+                capture('picker-long-press')
+                if find('Open',True):tap('Open')
+                elif find('Select',True):tap('Select')
+                else:tap('atom-qa-fixture.mp4',True)
     wait('Movie recap',40);assert not find('No clip selected',True), 'movie selection not returned'
 try:
     shell('wm','size','480x960');shell('wm','density','160')
