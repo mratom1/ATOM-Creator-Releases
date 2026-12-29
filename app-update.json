@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "0.1.6-preview",
+  "versionCode": 8,
+  "versionName": "0.1.7-preview",
   "bytes": 56019595,
-  "sha256": "3868e5e125dddceab6f71ccb5f56151bc6be3ac14d3347fa3d91f047f29ae9dd",
-  "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/app-v0.1.6/ATOM-Creator-0.1.6-arm64.apk"
+  "sha256": "0f5ac0e681c37eb339cdb93e1329b4647875c71eca9e5629e72991aed77e7fb8",
+  "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/app-v0.1.7/ATOM-Creator-0.1.7-arm64.apk"
 }
