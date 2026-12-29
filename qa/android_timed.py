@@ -97,6 +97,11 @@ def save_asset(button,pattern,result):
     tap('Save',True);time.sleep(4)
     ls=shell('find','/sdcard/Download','/sdcard/Documents','-name',pattern)
     match=[x.strip() for x in ls.splitlines() if x.strip().endswith(pattern.split('*')[-1])]
+    if not match and pattern.endswith('.srt'):
+        # Android's text/plain document provider appends .txt; verify actual SRT contents and record naming defect.
+        ls=shell('find','/sdcard/Download','/sdcard/Documents','-name',pattern+'.txt')
+        match=[x.strip() for x in ls.splitlines() if x.strip().endswith('.srt.txt')]
+        if match: print('KNOWN DEFECT: Android appended .txt to SRT filename',flush=True)
     if not match: raise RuntimeError('Output not found '+pattern+': '+ls)
     adb('pull',match[0],str(P/result))
 def set_duration():
