@@ -7,6 +7,17 @@ def tree():
     shell('uiautomator','dump','/sdcard/atom-ui.xml')
     raw=shell('cat','/sdcard/atom-ui.xml')
     root=ET.fromstring(raw[raw.index('<?xml'):])
+    # A fresh Google APIs emulator can show a launcher ANR during boot.
+    # Never dismiss an ANR for the application under test.
+    if any(n.get('text')=="Pixel Launcher isn't responding" for n in root.iter('node')):
+        for n in root.iter('node'):
+            if n.get('text')=='Close app':
+                x=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+                if len(x)==4:
+                    print('Dismiss unrelated Pixel Launcher ANR',flush=True)
+                    shell('input','tap',str((x[0]+x[2])//2),str((x[1]+x[3])//2));time.sleep(2)
+                    print(shell('am','start','-W','-n','com.atom.creator/.MainActivity'),flush=True)
+                    return tree()
     if any(n.get('text')=='Viewing full screen' for n in root.iter('node')):
         for n in root.iter('node'):
             if n.get('text')=='Got it':
@@ -42,7 +53,7 @@ def wait(text,timeout=90):
         time.sleep(1)
     capture('timeout');raise RuntimeError('Timed out waiting for '+text)
 def start():
-    shell('am','force-stop','com.atom.creator');shell('am','start','-n','com.atom.creator/.MainActivity');wait('ATOM Creator',30)
+    shell('am','force-stop','com.atom.creator');print(shell('am','start','-W','-n','com.atom.creator/.MainActivity'),flush=True);wait('ATOM Creator',90)
 def swipe_top():
     for _ in range(3):shell('input','swipe','260','270','260','780','300')
 def ensure_media():
