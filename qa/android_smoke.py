@@ -23,7 +23,7 @@ def find(text,exact=True):
     for field in ['text','content-desc']:
         for item in nodes:
             val=item.get(field,'')
-            if (val==text if exact else text.lower() in val.lower()) and val:
+            if (val.casefold()==text.casefold() if exact else text.casefold() in val.casefold()) and val:
                 x=list(map(int,re.findall(r'\d+',item.get('bounds',''))))
                 if len(x)==4 and x[2]>x[0] and x[3]>x[1]:return ((x[0]+x[2])//2,(x[1]+x[3])//2)
     return None
