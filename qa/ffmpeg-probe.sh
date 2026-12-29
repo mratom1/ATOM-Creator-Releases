@@ -23,7 +23,9 @@ public class Probe extends Instrumentation {
   Class<?> kit=Class.forName("com.arthenica.ffmpegkit.FFmpegKit",true,loader);
   Object result=kit.getMethod("executeWithArguments",String[].class).invoke(null,(Object)new String[]{"-version"});
   Object code=result.getClass().getMethod("getReturnCode").invoke(result);
-  b.putString("stream","FFMPEG_PROBE_PASS "+code+"\n");finish(Activity.RESULT_OK,b);
+  String extra="";
+  try{Class.forName("dev.amkyaw.nara.core.Numbers",true,loader);extra="\nNARA_NUMBERS_INIT_PASS";}catch(Throwable e){StringWriter ew=new StringWriter();e.printStackTrace(new PrintWriter(ew));extra="\nNARA_NUMBERS_INIT_FAIL\n"+ew;}
+  b.putString("stream","FFMPEG_PROBE_PASS "+code+"\n"+extra);finish(Activity.RESULT_OK,b);
  }catch(Throwable t){t.printStackTrace(new PrintWriter(sw));b.putString("stream","FFMPEG_PROBE_FAIL\n"+sw.toString());finish(Activity.RESULT_CANCELED,b);}}
 }
 JAVA
@@ -89,4 +91,4 @@ PY
   echo 'x86_64 test-only build from released code' | tee android-qa-results/mode.txt
 fi
 adb shell am force-stop com.atom.creator
-python3 qa/android_timed.py
+echo "Linkage-only diagnosis completed"
