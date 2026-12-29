@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/android-timed.yml'
       - 'qa/android_timed.py'
+      - 'qa/run-timed-x86.sh'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,8 +25,8 @@ jobs:
           set -euo pipefail
           mkdir -p android-qa-results
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
-          curl -fLsS --retry 2 https://github.com/mratom1/ATOM-Creator-Releases/releases/download/app-v0.1.4/ATOM-Creator-0.1.4-arm64.apk -o release.apk
-          echo 'f7672cce512cec45099352aa44b03529833b696009edb1ae93128b5c24d48161  release.apk' | sha256sum -c
+          curl -fLsS --retry 2 https://github.com/mratom1/ATOM-Creator-Releases/releases/download/app-v0.1.5/ATOM-Creator-0.1.5-arm64.apk -o release.apk
+          echo 'e785d90710eef70dec6886691e5f5ac268fb6ffc92ef28b3aa48356f3573dcd7  release.apk' | sha256sum -c
           ffmpeg -hide_banner -loglevel error -f lavfi -i 'testsrc2=size=320x240:rate=24:duration=42' -vf 'hue=h=10*t' -c:v libx264 -pix_fmt yuv420p -g 24 -keyint_min 24 -sc_threshold 0 -bf 0 -movflags +faststart atom-qa-fixture.mp4
           ffprobe -v error -show_entries format=duration -of json atom-qa-fixture.mp4
       - name: Exercise APK on Android emulator
@@ -39,7 +40,7 @@ jobs:
           disk-size: 6144M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash qa/run-timed.sh
+          script: bash qa/run-timed-x86.sh
       - name: Upload screenshots and test logs
         if: always()
         uses: actions/upload-artifact@v4
