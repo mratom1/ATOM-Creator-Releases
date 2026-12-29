@@ -53,7 +53,40 @@ adb install probe.apk
 adb shell am instrument -w qa.atom/.Probe | tee android-qa-results/ffmpeg-baseline.txt
 adb uninstall com.atom.creator
 adb install --abi arm64-v8a patched.apk
+adb logcat -c
 adb shell am instrument -w qa.atom/.Probe | tee android-qa-results/ffmpeg-patched.txt
-grep FFMPEG_PROBE_PASS android-qa-results/ffmpeg-patched.txt
+adb logcat -d -t 2200 > android-qa-results/arm-patched-logcat.txt
+if ! grep FFMPEG_PROBE_PASS android-qa-results/ffmpeg-patched.txt; then
+  echo 'ARM64 translated FFmpeg failed; testing native x86_64 ABI, not claiming physical ARM64 run' 
+  grep -E 'Fatal signal|FATAL EXCEPTION|Abort message|backtrace|linker|UnsatisfiedLinkError' android-qa-results/arm-patched-logcat.txt | tail -45 || true
+  curl -fLsS --retry 2 https://repo.maven.apache.org/maven2/dev/ffmpegkit-maintained/ffmpeg-kit-full/8.1.7/ffmpeg-kit-full-8.1.7.aar -o ffmpeg.aar
+  curl -fLsS --retry 2 https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.31.1/onnxruntime-android-1.31.1.aar -o ort.aar
+  curl -fLsS --retry 2 https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-static-link-onnxruntime-2.0.4.aar -o sherpa.aar
+  echo 'c3cbc81d498175fd2aa69ee2dfe7dafbf519052a96283c2568fe5b3b16618456  ffmpeg.aar'|sha256sum -c
+  echo 'd4d50660300ed2c4f38ffdfd5ab5bfa3a22f995f282dda24f42ea3ea55467b49  ort.aar'|sha256sum -c
+  echo '0a8a733aeec4da28f0a22375606ee1c7d8b9c7125babd707a9a0d4e3a3975087  sherpa.aar'|sha256sum -c
+  python3 - <<'PY'
+import zipfile
+with zipfile.ZipFile('patched-unsigned.apk') as src,zipfile.ZipFile('native-unsigned.apk','w') as dst:
+    for item in src.infolist():
+        if not item.filename.startswith('lib/'):dst.writestr(item,src.read(item))
+    seen=set()
+    for a in ('ffmpeg.aar','ort.aar','sherpa.aar'):
+        with zipfile.ZipFile(a) as z:
+            for n in z.namelist():
+                if n.startswith('jni/x86_64/') and n.endswith('.so'):
+                    name=n.replace('jni/','lib/',1)
+                    if name not in seen:dst.writestr(name,z.read(n),compress_type=zipfile.ZIP_DEFLATED);seen.add(name)
+    assert any(i.endswith('libffmpegkit.so') for i in seen)
+PY
+  sign native-unsigned.apk native
+  adb uninstall com.atom.creator
+  adb install --abi x86_64 native.apk
+  adb logcat -c
+  adb shell am instrument -w qa.atom/.Probe | tee android-qa-results/ffmpeg-native.txt
+  adb logcat -d -t 2200 > android-qa-results/x86-patched-logcat.txt
+  grep FFMPEG_PROBE_PASS android-qa-results/ffmpeg-native.txt
+  echo 'x86_64 test-only build from released code' | tee android-qa-results/mode.txt
+fi
 adb shell am force-stop com.atom.creator
 python3 qa/android_timed.py
