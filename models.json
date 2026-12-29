@@ -1,0 +1,178 @@
+[
+  {
+    "pack": "voice-htet-myat",
+    "file": "htet-myat/decoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/htet-myat--decoder.onnx",
+    "sha256": "408df3eb84f516d27a2a09d416572ca58712412148c5fd2fd403df225c727f48",
+    "bytes": 111686677,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/htet-myat/decoder.onnx"
+  },
+  {
+    "pack": "voice-htet-myat",
+    "file": "htet-myat/encoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/htet-myat--encoder.onnx",
+    "sha256": "c9ddd2726904c91a56f3dc9bb43bbf3e75a6f472a820e4e61db4e25af617b5bd",
+    "bytes": 78268090,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/htet-myat/encoder.onnx"
+  },
+  {
+    "pack": "voice-htet-myat",
+    "file": "htet-myat/voice.json",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/htet-myat--voice.json",
+    "sha256": "4f9d724b894d9ad17f055361b465addf4a2b6f20c0b63ae9592a6665015c5c2f",
+    "bytes": 46300,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/htet-myat/voice.json"
+  },
+  {
+    "pack": "voice-ko-banyar",
+    "file": "ko-banyar/decoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/ko-banyar--decoder.onnx",
+    "sha256": "021077f87009fd406c0b83645c94401f03c4f69cd767a5fb8197d3ba659d250c",
+    "bytes": 111686677,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/ko-banyar/decoder.onnx"
+  },
+  {
+    "pack": "voice-ko-banyar",
+    "file": "ko-banyar/encoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/ko-banyar--encoder.onnx",
+    "sha256": "272ea5129a268995d17e7c551380fa021300d275f6d1d8c4c4b267bf389f6c77",
+    "bytes": 78268090,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/ko-banyar/encoder.onnx"
+  },
+  {
+    "pack": "voice-ko-banyar",
+    "file": "ko-banyar/voice.json",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/ko-banyar--voice.json",
+    "sha256": "4d08270607b233aef90d819ef37ed34411c28ac68ae5015343b81e506cb6a694",
+    "bytes": 46161,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/ko-banyar/voice.json"
+  },
+  {
+    "pack": "voice-shoon",
+    "file": "shoon/decoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/shoon--decoder.onnx",
+    "sha256": "317c6248bbee3091152333e0d9976c3005bbf30e131552d4fb2585e879291814",
+    "bytes": 111686677,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/shoon/decoder.onnx"
+  },
+  {
+    "pack": "voice-shoon",
+    "file": "shoon/encoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/shoon--encoder.onnx",
+    "sha256": "96d01ea2e861cfc38b0423b56f56896404a786382b2af1f4a8299464df6b06ae",
+    "bytes": 78268090,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/shoon/encoder.onnx"
+  },
+  {
+    "pack": "voice-shoon",
+    "file": "shoon/voice.json",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/shoon--voice.json",
+    "sha256": "e98214f5c1f9710bb4e0ae3e40e6baa3ef3a8667400c0f2bdae8980020717d1a",
+    "bytes": 40669,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/shoon/voice.json"
+  },
+  {
+    "pack": "voice-thazin",
+    "file": "thazin/decoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/thazin--decoder.onnx",
+    "sha256": "2fea887904a2e7098757e4a1a111b6c59ceae8f1ce76f78f8600cb0e66e58824",
+    "bytes": 111686677,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/thazin/decoder.onnx"
+  },
+  {
+    "pack": "voice-thazin",
+    "file": "thazin/encoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/thazin--encoder.onnx",
+    "sha256": "61f4e9c34624540d8e9ab8163f741b785bc2f17f7db8a98694aa87720d1fa7cd",
+    "bytes": 78268090,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/thazin/encoder.onnx"
+  },
+  {
+    "pack": "voice-thazin",
+    "file": "thazin/voice.json",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/thazin--voice.json",
+    "sha256": "56aabb3af53b530e522155ea78edca6547f3eed35da47ff39522d18c4b3a83be",
+    "bytes": 46149,
+    "upstream": "https://huggingface.co/YeeNyunn/nara-mini-v1/resolve/main/onnx/thazin/voice.json"
+  },
+  {
+    "pack": "clone",
+    "file": "pocket/decoder.int8.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/pocket--decoder.int8.onnx",
+    "sha256": "12b0857402d31aead94df19d6783b4350d1f740e811f3a3202c70ad89ae11eea",
+    "bytes": 22693618,
+    "upstream": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26/resolve/main/decoder.int8.onnx"
+  },
+  {
+    "pack": "clone",
+    "file": "pocket/encoder.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/pocket--encoder.onnx",
+    "sha256": "e8f2f6d301ffb96e398b138a7dc6d3038622d236044636b73d920bab85890260",
+    "bytes": 72713165,
+    "upstream": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26/resolve/main/encoder.onnx"
+  },
+  {
+    "pack": "clone",
+    "file": "pocket/lm_flow.int8.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/pocket--lm_flow.int8.onnx",
+    "sha256": "8d627d235c44a597da908e1085ebe241cbbe358964c502c5a5063d18851a5529",
+    "bytes": 9962530,
+    "upstream": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26/resolve/main/lm_flow.int8.onnx"
+  },
+  {
+    "pack": "clone",
+    "file": "pocket/lm_main.int8.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/pocket--lm_main.int8.onnx",
+    "sha256": "bfc0c7e7e3d72864fa3bb2ee499f62f21ddc1474b885f5f3ca570f8be73e787e",
+    "bytes": 76341079,
+    "upstream": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26/resolve/main/lm_main.int8.onnx"
+  },
+  {
+    "pack": "clone",
+    "file": "pocket/text_conditioner.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/pocket--text_conditioner.onnx",
+    "sha256": "0b84e837d7bfaf2c896627b03e3f080320309f37f4fc7df7698c644f7ba5e6b1",
+    "bytes": 16388343,
+    "upstream": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26/resolve/main/text_conditioner.onnx"
+  },
+  {
+    "pack": "clone",
+    "file": "pocket/token_scores.json",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/pocket--token_scores.json",
+    "sha256": "5be2f278caf9b9800741f0fd82bff677f4943ec764c356f907213434b622d958",
+    "bytes": 123616,
+    "upstream": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26/resolve/main/token_scores.json"
+  },
+  {
+    "pack": "clone",
+    "file": "pocket/vocab.json",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/pocket--vocab.json",
+    "sha256": "6fb646346cf931016f70c4921aab0900ce7a304b893cb02135c74e294abfea01",
+    "bytes": 69478,
+    "upstream": "https://huggingface.co/csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26/resolve/main/vocab.json"
+  },
+  {
+    "pack": "subtitle",
+    "file": "asr/freococo.onnx",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/asr--freococo.onnx",
+    "sha256": "07f445eb6fd7b558e3d59accd8bdbd579f4af13ef15cd2efb8d271eca0209a3c",
+    "bytes": 78115082,
+    "upstream": "https://huggingface.co/thura2/freococo-myanmar-asr-onnx/resolve/main/freococo.onnx"
+  },
+  {
+    "pack": "subtitle",
+    "file": "asr/vocab.json",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/asr--vocab.json",
+    "sha256": "5154e188dec1e665f0d6411f003ba91bbdf62757f45c5188f39d018e058a4e8e",
+    "bytes": 60989,
+    "upstream": "https://huggingface.co/thura2/freococo-myanmar-asr-onnx/resolve/main/vocab.json"
+  },
+  {
+    "pack": "writer",
+    "file": "writer/myanmar.gguf",
+    "url": "https://github.com/mratom1/ATOM-Creator-Releases/releases/download/models-v1/writer--myanmar.gguf",
+    "sha256": "7e35b7dd3515f61297f5b2ba621d8e1a4fe77f349df9a28977a01c657cc4045b",
+    "bytes": 986046848,
+    "upstream": "https://huggingface.co/mradermacher/Qwen-1.5B-Burmese-SFT-v2-GGUF/resolve/main/Qwen-1.5B-Burmese-SFT-v2.Q4_K_M.gguf"
+  }
+]

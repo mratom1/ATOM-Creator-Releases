@@ -1,0 +1,26 @@
+name: Publish verified model assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original models and verify checksums
+        run: python3 publish_models.py
+      - name: Publish assets to model release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view models-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Existing immutable release; do not overwrite assets.'; exit 1
+          fi
+          gh release create models-v1 --repo "$GITHUB_REPOSITORY" --title 'ATOM Creator Offline Models v1' --notes-file README.md --draft --latest=false
+          gh release upload models-v1 release/* models.json README.md Nara-Mini-LICENSE.txt Nara-Mini-NOTICE.txt Pocket-CC-BY-4.0.txt Apache-2.0-LICENSE.txt --repo "$GITHUB_REPOSITORY"
+          gh release edit models-v1 --repo "$GITHUB_REPOSITORY" --draft=false --latest=false
+          gh release view models-v1 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length'
