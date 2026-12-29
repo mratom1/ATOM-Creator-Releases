@@ -6,7 +6,13 @@ def shell(*args): return adb('shell',*args)
 def tree():
     shell('uiautomator','dump','/sdcard/atom-ui.xml')
     raw=shell('cat','/sdcard/atom-ui.xml')
-    return ET.fromstring(raw[raw.index('<?xml'):])
+    root=ET.fromstring(raw[raw.index('<?xml'):])
+    if any(n.get('text')=='Viewing full screen' for n in root.iter('node')):
+        for n in root.iter('node'):
+            if n.get('text')=='Got it':
+                x=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+                if len(x)==4: shell('input','tap',str((x[0]+x[2])//2),str((x[1]+x[3])//2));time.sleep(1);return tree()
+    return root
 def capture(name):
     try:
         (P/(name+'.xml')).write_text(ET.tostring(tree(),encoding='unicode'))
@@ -23,14 +29,14 @@ def find(text,exact=True):
 def tap(text,exact=True,scroll=False):
     for i in range(12):
         pos=find(text,exact)
-        if pos: shell('input','tap',str(pos[0]),str(pos[1]));time.sleep(.7);return
+        if pos: print('Tap',text,pos,flush=True);shell('input','tap',str(pos[0]),str(pos[1]));time.sleep(.7);return
         if scroll:shell('input','swipe','260','760','260','270','350')
         else:time.sleep(1)
     capture('missing-'+re.sub('[^a-zA-Z0-9]+','-',text)[:45]);raise RuntimeError('Missing UI: '+text)
 def wait(text,timeout=90):
     end=time.monotonic()+timeout
     while time.monotonic()<end:
-        if find(text,False):return
+        if find(text,False):print('Verified UI:',text,flush=True);return
         if find('Download failed',True) or find('Failed:',False):capture('operation-failed');raise RuntimeError('Operation failed')
         time.sleep(1)
     capture('timeout');raise RuntimeError('Timed out waiting for '+text)
